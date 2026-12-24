@@ -12,7 +12,7 @@ I wrote nine versions of it in the autumn of 2025, and they're all in [`origin/`
 
 It worked, in the sense that you moved the camera and the arrow moved too. Look closely, though. Every degree sign came out as `??`, so it says it's leaning `4.0??` to one side. Lower down, in green, it announces that it's `??? ALIGNED`.
 
-It took me longer to notice the other problem. **One of its numbers was made up.** It showed a "scale", which I took to mean *closer* or *further*. So here's a picture slid sideways, and never made any bigger:
+The other problem took a lot longer to come out, and it was a coding agent that found it, months later. **One of its numbers was made up.** It showed a "scale", which I took to mean *closer* or *further*. So here's a picture slid sideways, and never made any bigger:
 
 | I slid the picture by | It said we'd got closer by |
 | ---: | ---: |
