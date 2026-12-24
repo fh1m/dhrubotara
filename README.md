@@ -1,8 +1,37 @@
+![Dhrubotara: two pictures of the same workshop, with green dots joining what matches](media/banner.png)
+
 # ধ্রুবতারা · Dhrubotara
 
-**A reference in the image is not a position in the world.**
+You've come out of a shop and can't remember which way you were facing. So you turn until the street looks like it did before.
 
-Dhrubotara means the North Star: a directional reference, not a complete navigation solution. The name fits this experiment more closely than calling every arrow in its interface a pose estimate.
+That's this. Take a picture, wander off, and then move until what you see matches the picture again. No GPS, no compass, only *hotter* and *colder*. **Dhrubotara** is the North Star in Bangla: it won't tell you where you are, but it'll stop you going round in circles.
+
+I wrote nine versions of it in the autumn of 2025, and they're all in [`origin/`](origin). The first is 5 KB. The ninth is 76.
+
+![The dashboard: a reference picture, the picture now, an arrow saying which way to move, and an attitude dial](media/archived-guidance.png)
+
+It worked, in the sense that you moved the camera and the arrow moved too. Look closely, though. Every degree sign came out as `??`, so it says it's leaning `4.0??` to one side. Lower down, in green, it announces that it's `??? ALIGNED`.
+
+It took me longer to notice the other problem. **One of its numbers was made up.** It showed a "scale", which I took to mean *closer* or *further*. So here's a picture slid sideways, and never made any bigger:
+
+| I slid the picture by | It said we'd got closer by |
+| ---: | ---: |
+| 0 pixels | nothing |
+| 5 | 6 % |
+| 10 | 16 % |
+| 20 | 36 % |
+
+It was 99 % confident about the ten. It had been measuring *how much things moved* and calling it *how near they were*. And I'd believed it, because it had a decimal point.
+
+> Before you trust an arrow, ask what it's an arrow *of*.
+
+Everything below is the long version, with the experiments that show it. You can run them all without a camera or a graphics card.
+
+---
+
+## The long version
+
+**A reference in the image is not a position in the world.**
 
 This grows out of my visual-guidance work: XFeat matches against a captured reference, YOLO detections, an optical-flow fallback, Pixhawk telemetry and a dashboard that tried to bring them together. The preserved source has the numbered attempts as well as the later modular application. This repository keeps that history, then takes one question out of the display and makes it reproducible:
 
@@ -89,8 +118,6 @@ The committed run used the complete 640×480 input, approximately 30 seconds at 
 The full per-pair record is in [`frames.csv`](results/pool-every-5/frames.csv); input identity, sample policy and counts are in [`summary.json`](results/pool-every-5/summary.json). ORB and RANSAC results can vary with OpenCV versions. The controlled translation result is the stronger causal evidence here.
 
 ## The interface this came from
-
-![Historical XFeat, YOLO, flow and IMU interface from the supplied archive](media/archived-guidance.png)
 
 *Historical capture named 23 November 2025. Reference/current images, detections, guidance, an attitude display and performance traces share a window. The EKF panel in this particular image says no EKF data. Displayed values are not independently validated measurements.*
 
