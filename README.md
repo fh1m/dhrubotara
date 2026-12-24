@@ -180,3 +180,8 @@ The pool input was supplied with the archive; it is not a newly filmed test. No 
 - [XFeat source and project references](https://github.com/verlab/accelerated_features): the learned matcher used by the historical application; not the feature backend of this replay.
 
 The next engineering decision is not which arrow looks smoother. It is which observation, frame, unit and time interval each arrow is allowed to stand for.
+
+
+## Licence
+
+[MIT](LICENSE). Use it, change it, and keep my name on it.
